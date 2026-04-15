@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 Nosotros</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<!-- 🔐 LOGIN -->
+<div id="login" class="center">
+  <div class="card">
+    <h2>💖 Acceso privado</h2>
+    <input id="pass" type="password" placeholder="Contraseña">
+    <button onclick="login()">Entrar</button>
+  </div>
+</div>
+
+<!-- 🧭 MENU -->
+<div id="menu" class="hidden center">
+  <div class="card">
+    <h2>💖 Nuestro espacio</h2>
+    <button onclick="openPage('lettersPage')">💌 Cartas</button>
+    <button onclick="openPage('photosPage')">📸 Fotos</button>
+  </div>
+</div>
+
+<!-- 💌 CARTAS -->
+<div id="lettersPage" class="page hidden">
+  <header>
+    <button onclick="backMenu()">←</button>
+    <h3>Cartas</h3>
+    <button onclick="openLetterForm()">＋</button>
+  </header>
+
+  <div id="lettersList"></div>
+</div>
+
+<!-- 📸 FOTOS -->
+<div id="photosPage" class="page hidden">
+  <header>
+    <button onclick="backMenu()">←</button>
+    <h3>Fotos</h3>
+    <button onclick="openPhotoForm()">＋</button>
+  </header>
+
+  <div id="photosGrid"></div>
+</div>
+
+<!-- 💌 VER CARTA -->
+<div id="letterModal" class="modal hidden" onclick="closeAll(event)">
+  <div class="sheet" id="letterContent"></div>
+</div>
+
+<!-- 💌 FORM CARTA -->
+<div id="letterForm" class="modal hidden">
+  <div class="sheet">
+    <h3>Nueva carta 💌</h3>
+    <input id="title" placeholder="Título">
+    <textarea id="text" placeholder="Escribe tu carta..."></textarea>
+    <button onclick="saveLetter()">Guardar</button>
+  </div>
+</div>
+
+<!-- 📸 FORM FOTO -->
+<div id="photoForm" class="modal hidden">
+  <div class="sheet">
+    <h3>Nueva foto 📸</h3>
+    <input type="file" id="img">
+    <button onclick="savePhoto()">Subir</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

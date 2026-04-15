@@ -1,0 +1,147 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(-45deg,#ff9a9e,#fad0c4,#fbc2eb,#a18cd1);
+  background-size: 400% 400%;
+  animation: bg 12s ease infinite;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* BACKGROUND */
+@keyframes bg {
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* CENTRADO */
+.center {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+/* CARD */
+.card {
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(20px);
+  padding: 24px;
+  border-radius: 26px;
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+}
+
+/* BOTONES */
+button {
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: none;
+  margin-top: 12px;
+  cursor: pointer;
+  background: #ff6b81;
+  color: white;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+/* PÁGINAS */
+.page {
+  min-height: 100vh;
+}
+
+/* HEADER */
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding: 16px;
+  background: rgba(0,0,0,0.25);
+  backdrop-filter: blur(14px);
+  position: sticky;
+  top: 0;
+}
+
+/* LISTA */
+#lettersList {
+  padding: 10px;
+}
+
+.item {
+  background: rgba(255,255,255,0.15);
+  margin: 10px auto;
+  padding: 15px;
+  border-radius: 16px;
+  max-width: 600px;
+  cursor: pointer;
+}
+
+/* MODAL */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  z-index: 9999;
+}
+
+/* SHEET (SCROLL REAL ARREGLADO) */
+.sheet {
+  background: white;
+  color: black;
+  width: 100%;
+  max-width: 600px;
+  border-radius: 24px 24px 0 0;
+  padding: 20px;
+
+  max-height: 85vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+
+  animation: up 0.3s ease;
+}
+
+/* INPUTS */
+input, textarea {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid #ddd;
+  font-family: Inter;
+}
+
+/* FOTOS */
+#photosGrid {
+  display:grid;
+  grid-template-columns: repeat(auto-fit,minmax(120px,1fr));
+  gap:10px;
+  padding: 10px;
+}
+
+#photosGrid img {
+  width:100%;
+  border-radius: 14px;
+}
+
+/* UTIL */
+.hidden { display:none; }
+
+@keyframes up {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
